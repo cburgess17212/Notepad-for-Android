@@ -1,0 +1,6 @@
+{
+  "name": "Folio Notes",
+  "description": "Offline-first Material 3 Android notepad with Room storage, real-time search, sorting, color tags, undo/redo, and UTF-8 .txt import/export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
