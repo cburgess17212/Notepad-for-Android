@@ -52,6 +52,12 @@ jobs:
           ./gradlew :app:assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk FolioNotes.apk
 
+      - name: Restore release signing keystore
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
+
       - name: Build Release App Bundle (AAB)
         run: |
           ./gradlew :app:bundleRelease --no-daemon
