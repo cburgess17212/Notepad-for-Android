@@ -59,6 +59,9 @@ jobs:
           echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
 
       - name: Build Release App Bundle (AAB)
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           ./gradlew :app:bundleRelease --no-daemon
           if [ -f app/build/outputs/bundle/release/app-release.aab ]; then
